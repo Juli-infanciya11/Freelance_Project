@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';   // ✅ ADDED
 import './css/HomePage.css';
 
 const App = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const navigate = useNavigate();                 // ✅ ADDED
 
   const categories = [
-    { id: 1, name: 'Web Development', icon: '💻', count: 1250 },
-    { id: 2, name: 'Mobile Apps', icon: '📱', count: 890 },
-    { id: 3, name: 'Graphic Design', icon: '🎨', count: 2100 },
-    { id: 4, name: 'Content Writing', icon: '✍️', count: 1680 },
-    { id: 5, name: 'Digital Marketing', icon: '📊', count: 950 },
-    { id: 6, name: 'Video Editing', icon: '🎬', count: 720 },
-    { id: 7, name: 'UI/UX Design', icon: '🖌️', count: 1340 },
-    { id: 8, name: 'Data Analysis', icon: '📈', count: 580 }
+    { id: 1, name: 'Home Food & Catering', icon: '🍱', count: 820 },
+    { id: 2, name: 'Fashion, Tailoring & Beauty', icon: '👗', count: 640 },
+    { id: 3, name: 'Handicrafts & Handmade Products', icon: '🧶', count: 510 },
+    { id: 4, name: 'Education & Skill Training', icon: '🎓', count: 970 },
+    { id: 5, name: 'Home Services & Repairs', icon: '🛠️', count: 1120 },
+    { id: 6, name: 'Health, Wellness & Fitness', icon: '💪', count: 760 },
+    { id: 7, name: 'Events & Personal Services', icon: '🎉', count: 430 },
+    { id: 8, name: 'Local & Daily Need Services', icon: '🏪', count: 890 }
   ];
 
   const featuredFreelancers = [
@@ -40,10 +42,17 @@ const App = () => {
               <a href="#freelancers">Find Freelancers</a>
               <a href="#about">About</a>
             </nav>
-            <div className="auth-buttons">
-              <button className="btn-secondary">Sign In</button>
-              <button className="btn-primary">Get Started</button>
-            </div>
+           <div className="auth-buttons">
+  <button
+    className="btn-secondary"
+    onClick={() => navigate('/signin')}
+  >
+    Sign In
+  </button>
+
+  <button className="btn-primary">Get Started</button>
+</div>
+
           </div>
         </div>
       </header>
@@ -53,7 +62,7 @@ const App = () => {
         <div className="container">
           <h1 className="hero-title">Find the Perfect Freelancer for Your Project</h1>
           <p className="hero-subtitle">Connect with talented professionals across multiple categories</p>
-          
+
           <form className="search-box" onSubmit={handleSearch}>
             <input
               type="text"
@@ -87,14 +96,26 @@ const App = () => {
         <div className="container">
           <h2 className="section-title">Browse by Category</h2>
           <p className="section-subtitle">Explore freelancers across various specializations</p>
-          
+
           <div className="category-grid">
             {categories.map((category) => (
               <div key={category.id} className="category-card">
                 <div className="category-icon">{category.icon}</div>
                 <h3 className="category-name">{category.name}</h3>
                 <p className="category-count">{category.count} freelancers</p>
-                <button className="category-button">Explore</button>
+
+                {/* ✅ ONLY BUTTON LOGIC ADDED */}
+                <button
+                  className="category-button"
+                  onClick={() => {
+                    if (category.name === 'Fashion, Tailoring & Beauty') {
+                      navigate('/fashion');
+                    }
+                  }}
+                >
+                  Explore
+                </button>
+
               </div>
             ))}
           </div>
@@ -106,7 +127,7 @@ const App = () => {
         <div className="container">
           <h2 className="section-title">Featured Freelancers</h2>
           <p className="section-subtitle">Top-rated professionals ready to work on your project</p>
-          
+
           <div className="freelancer-grid">
             {featuredFreelancers.map((freelancer) => (
               <div key={freelancer.id} className="freelancer-card">
